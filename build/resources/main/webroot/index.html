@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #000;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #000;
+      border-bottom: 1px solid #000;
+      padding-bottom: 10px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 15px;
+      border-radius: 4px;
+      border: 1px solid #000;
+    }
+
+    input, button, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+      background: #fff;
+      color: #000;
+      border: 1px solid #000;
+      border-radius: 4px;
+    }
+
+    button {
+      cursor: pointer;
+      background: #fff;
+      color: #000;
+      font-weight: bold;
+    }
+
+    pre {
+      background: #fff;
+      padding: 10px;
+      border: 1px solid #000;
+      border-radius: 4px;
+      overflow-x: auto;
+      max-height: 300px;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Weather App</h1>
+
+<div class="container">
+
+  <!-- Fetch Weather from OpenWeather -->
+  <div class="card">
+    <h3>Fetch & Save Weather</h3>
+    <input id="fetchCity" placeholder="City name" />
+    <input id="fetchZip" placeholder="Zipcode" />
+    <input id="fetchLat" placeholder="Latitude" />
+    <input id="fetchLng" placeholder="Longitude" />
+    <button onclick="fetchWeather()">Fetch Weather</button>
+  </div>
+
+  <!-- Search Weather from DB -->
+  <div class="card">
+    <h3>Search Weather (DB)</h3>
+    <input id="searchCity" placeholder="City name" />
+    <input id="searchZip" placeholder="Zipcode" />
+    <input id="searchLat" placeholder="Latitude" />
+    <input id="searchLng" placeholder="Longitude" />
+    <button onclick="searchWeather()">Search</button>
+  </div>
+
+  <!-- Update Weather -->
+  <div class="card">
+    <h3>Update Weather</h3>
+    <textarea id="updateJson" rows="6" placeholder='{"cityName":"Delhi","temperature":30,"description":"hot"}'></textarea>
+    <button onclick="updateWeather()">Update</button>
+  </div>
+
+</div>
+
+<h2>Response</h2>
+<pre id="output">Waiting for response...</pre>
+
+<script>
+  const BASE = "http://localhost:8888";
+
+  function show(result) {
+    document.getElementById("output").textContent = result;
+  }
+
+  async function fetchWeather() {
+    let city = fetchCity.value;
+    let zip = fetchZip.value;
+    let lat = fetchLat.value;
+    let lng = fetchLng.value;
+
+    let url = BASE + "/weather/fetch?";
+
+    if (city) url += "city=" + city;
+    else if (zip) url += "zipcode=" + zip;
+    else if (lat && lng) url += `lat=${lat}&lng=${lng}`;
+    else {
+      alert("Provide city OR zipcode OR lat & lng");
+      return;
+    }
+
+    const res = await fetch(url);
+    const text = await res.text();
+    show(text);
+  }
+
+  async function searchWeather() {
+    let city = searchCity.value;
+    let zip = searchZip.value;
+    let lat = searchLat.value;
+    let lng = searchLng.value;
+
+    let url = BASE + "/weather/search?";
+
+    if (city) url += "city=" + city;
+    else if (zip) url += "zipcode=" + zip;
+    else if (lat && lng) url += `lat=${lat}&lng=${lng}`;
+    else {
+      alert("Provide city OR zipcode OR lat & lng");
+      return;
+    }
+
+    const res = await fetch(url);
+    const text = await res.text();
+    show(text);
+  }
+
+  async function updateWeather() {
+    let json = updateJson.value;
+
+    const res = await fetch(BASE + "/weather", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: json
+    });
+
+    const text = await res.text();
+    show(text);
+  }
+</script>
+
+</body>
+</html>

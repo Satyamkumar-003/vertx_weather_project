@@ -1,0 +1,66 @@
+|16:39:55.503 [Test worker] DEBUG io.vertx.core.logging.LoggerFactory -- Using io.vertx.core.logging.SLF4JLogDelegateFactory
+Ü16:39:55.537 [Test worker] DEBUG io.netty.util.internal.logging.InternalLoggerFactory -- Using SLF4J as the default logging framework
+i16:39:55.539 [Test worker] DEBUG io.netty.util.internal.PlatformDependent0 -- -Dio.netty.noUnsafe: false
+_16:39:55.540 [Test worker] DEBUG io.netty.util.internal.PlatformDependent0 -- Java version: 17
+s16:39:55.541 [Test worker] DEBUG io.netty.util.internal.PlatformDependent0 -- sun.misc.Unsafe.theUnsafe: available
+t16:39:55.542 [Test worker] DEBUG io.netty.util.internal.PlatformDependent0 -- sun.misc.Unsafe.copyMemory: available
+q16:39:55.542 [Test worker] DEBUG io.netty.util.internal.PlatformDependent0 -- java.nio.Buffer.address: available
+û16:39:55.543 [Test worker] DEBUG io.netty.util.internal.PlatformDependent0 -- direct buffer constructor: unavailable: Reflective setAccessible(true) disabled
+w16:39:55.543 [Test worker] DEBUG io.netty.util.internal.PlatformDependent0 -- java.nio.Bits.unaligned: available, true
+·16:39:55.544 [Test worker] DEBUG io.netty.util.internal.PlatformDependent0 -- jdk.internal.misc.Unsafe.allocateUninitializedArray(int): unavailable: class io.netty.util.internal.PlatformDependent0$6 cannot access class jdk.internal.misc.Unsafe (in module java.base) because module java.base does not export jdk.internal.misc to unnamed module @20abdeca
+á16:39:55.545 [Test worker] DEBUG io.netty.util.internal.PlatformDependent0 -- java.nio.DirectByteBuffer.<init>(long, int): unavailable
+h16:39:55.545 [Test worker] DEBUG io.netty.util.internal.PlatformDependent -- sun.misc.Unsafe: available
+v16:39:55.554 [Test worker] DEBUG io.netty.util.internal.PlatformDependent -- maxDirectMemory: 536870912 bytes (maybe)
+v16:39:55.554 [Test worker] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.tmpdir: /tmp (java.io.tmpdir)
+z16:39:55.554 [Test worker] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.bitMode: 64 (sun.arch.data.model)
+r16:39:55.555 [Test worker] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.maxDirectMemory: -1 bytes
+Ç16:39:55.555 [Test worker] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.uninitializedArrayAllocationThreshold: -1
+q16:39:55.556 [Test worker] DEBUG io.netty.util.internal.CleanerJava9 -- java.nio.ByteBuffer.cleaner(): available
+n16:39:55.556 [Test worker] DEBUG io.netty.util.internal.PlatformDependent -- -Dio.netty.noPreferDirect: false
+n16:39:55.568 [Test worker] DEBUG io.netty.util.ResourceLeakDetector -- -Dio.netty.leakDetection.level: simple
+q16:39:55.568 [Test worker] DEBUG io.netty.util.ResourceLeakDetector -- -Dio.netty.leakDetection.targetRecords: 4
+o16:39:55.583 [Test worker] DEBUG io.netty.channel.MultithreadEventLoopGroup -- -Dio.netty.eventLoopThreads: 28
+å16:39:55.596 [Test worker] DEBUG io.netty.util.internal.InternalThreadLocalMap -- -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
+à16:39:55.596 [Test worker] DEBUG io.netty.util.internal.InternalThreadLocalMap -- -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
+m16:39:55.601 [Test worker] DEBUG io.netty.channel.nio.NioEventLoop -- -Dio.netty.noKeySetOptimization: false
+s16:39:55.601 [Test worker] DEBUG io.netty.channel.nio.NioEventLoop -- -Dio.netty.selectorAutoRebuildThreshold: 512
+16:39:55.606 [Test worker] DEBUG io.netty.util.internal.PlatformDependent -- org.jctools-core.MpscChunkedArrayQueue: available
+™16:39:55.624 [Test worker] DEBUG io.netty.resolver.dns.DefaultDnsServerAddressStreamProvider -- Default DNS servers: [/127.0.0.53:53] (sun.net.dns.ResolverConfiguration)
+\16:39:55.628 [Test worker] DEBUG io.netty.util.NetUtil -- -Djava.net.preferIPv4Stack: false
+`16:39:55.628 [Test worker] DEBUG io.netty.util.NetUtil -- -Djava.net.preferIPv6Addresses: false
+y16:39:55.629 [Test worker] DEBUG io.netty.util.NetUtilInitializations -- Loopback interface: lo (lo, 0:0:0:0:0:0:0:1%lo)
+]16:39:55.630 [Test worker] DEBUG io.netty.util.NetUtil -- /proc/sys/net/core/somaxconn: 4096
+16:39:55.702 [vert.x-eventloop-thread-0] INFO com.satyam.weather_app.client.OpenWeatherClient -- OpenWeatherClient initialized
+í16:39:55.748 [vert.x-eventloop-thread-0] INFO com.satyam.weather_app.repository.WeatherRepository -- WeatherRepository initialized with MySQLPool
+z16:39:55.750 [vert.x-eventloop-thread-0] INFO com.satyam.weather_app.service.WeatherService -- WeatherService initialized
+16:39:55.788 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.numHeapArenas: 5
+Å16:39:55.788 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.numDirectArenas: 5
+}16:39:55.788 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.pageSize: 8192
+{16:39:55.788 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.maxOrder: 11
+Ç16:39:55.789 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.chunkSize: 16777216
+Ç16:39:55.789 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.smallCacheSize: 256
+Ç16:39:55.789 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.normalCacheSize: 64
+ç16:39:55.789 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.maxCachedBufferCapacity: 32768
+Ü16:39:55.789 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.cacheTrimInterval: 8192
+â16:39:55.789 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.cacheTrimIntervalMillis: 0
+ä16:39:55.789 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.useCacheForAllThreads: true
+ë16:39:55.789 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.PooledByteBufAllocator -- -Dio.netty.allocator.maxCachedByteBuffersPerChunk: 1023
+Å16:39:55.829 [vert.x-eventloop-thread-0] DEBUG io.netty.channel.DefaultChannelId -- -Dio.netty.processId: 867608 (auto-detected)
+í16:39:55.833 [vert.x-eventloop-thread-0] DEBUG io.netty.channel.DefaultChannelId -- -Dio.netty.machineId: 38:18:68:ff:fe:cd:28:0a (auto-detected)
+p16:39:55.860 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.ByteBufUtil -- -Dio.netty.allocator.type: pooled
+x16:39:55.860 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.ByteBufUtil -- -Dio.netty.threadLocalDirectBufferSize: 0
+}16:39:55.861 [vert.x-eventloop-thread-0] DEBUG io.netty.buffer.ByteBufUtil -- -Dio.netty.maxThreadLocalCharBufferSize: 16384
+v16:39:55.879 [vert.x-eventloop-thread-0] INFO com.satyam.weather_app.MainVerticle -- HTTP server started on port 8888
+Ñ16:39:58.183 [Test worker] INFO com.satyam.weather_app.repository.WeatherRepository -- WeatherRepository initialized with MySQLPool
+{16:39:58.187 [Test worker] INFO com.satyam.weather_app.repository.WeatherRepository -- Saving weather data for city: Delhi
+Ú16:39:58.198 [Test worker] DEBUG com.satyam.weather_app.repository.WeatherRepository -- UPSERT SQL: INSERT INTO weather_data (city_name, latitude, longitude, zipcode, temperature, humidity, description) VALUES ('Delhi', 28.6, 77.2, NULL, 30.0, 60, 'clear') ON DUPLICATE KEY UPDATE latitude = VALUES(latitude), longitude = VALUES(longitude), zipcode = VALUES(zipcode), temperature = VALUES(temperature), humidity = VALUES(humidity), description = VALUES(description), created_at = CURRENT_TIMESTAMP
+
+	l16:39:58.236 [Test worker] INFO com.satyam.weather_app.service.WeatherService -- WeatherService initialized
+
+	r16:39:58.238 [Test worker] INFO com.satyam.weather_app.service.WeatherService -- Fetching weather for city: Delhi
+
+	ç16:39:58.239 [Test worker] DEBUG com.satyam.weather_app.service.WeatherService -- Received weather response from OpenWeather for city: Delhi
+
+	t16:39:58.239 [Test worker] INFO com.satyam.weather_app.service.WeatherService -- Parsed weather data for city: null
+
+	w16:39:58.240 [Test worker] INFO com.satyam.weather_app.service.WeatherService -- successful to save weather data to DB

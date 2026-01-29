@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.satyam.weather_app.handlers.WeatherHandlerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-01-29T16:39:55.974Z" hostname="BHOLT-G63PR24-T" time="1.973">
+  <properties/>
+  <testcase name="health_shouldReturnOk()" classname="com.satyam.weather_app.handlers.WeatherHandlerTest" time="1.592"/>
+  <testcase name="searchWeather_byCity_success()" classname="com.satyam.weather_app.handlers.WeatherHandlerTest" time="0.358"/>
+  <testcase name="searchWeather_cityNotFound_shouldReturn404()" classname="com.satyam.weather_app.handlers.WeatherHandlerTest" time="0.017"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.satyam.weather_app.service.WeatherServiceTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-01-29T16:39:58.207Z" hostname="BHOLT-G63PR24-T" time="0.036">
+  <properties/>
+  <testcase name="fetchAndSaveByCity_success()" classname="com.satyam.weather_app.service.WeatherServiceTest" time="0.036"/>
+  <system-out><![CDATA[16:39:58.236 [Test worker] INFO com.satyam.weather_app.service.WeatherService -- WeatherService initialized
+16:39:58.238 [Test worker] INFO com.satyam.weather_app.service.WeatherService -- Fetching weather for city: Delhi
+16:39:58.239 [Test worker] DEBUG com.satyam.weather_app.service.WeatherService -- Received weather response from OpenWeather for city: Delhi
+16:39:58.239 [Test worker] INFO com.satyam.weather_app.service.WeatherService -- Parsed weather data for city: null
+16:39:58.240 [Test worker] INFO com.satyam.weather_app.service.WeatherService -- successful to save weather data to DB
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,171 @@
+= Weather_app
+
+image:https://img.shields.io/badge/vert.x-4.5.24-purple.svg[link="https://vertx.io"]
+
+This application was generated using http://start.vertx.io
+
+== Building
+
+To launch your tests:
+```
+./gradlew clean test
+```
+
+To package your application:
+```
+./gradlew clean assemble
+```
+
+To run your application:
+```
+./gradlew clean run
+```
+
+== Help
+
+* https://vertx.io/docs/[Vert.x Documentation]
+* https://stackoverflow.com/questions/tagged/vert.x?sort=newest&pageSize=15[Vert.x Stack Overflow]
+* https://groups.google.com/forum/?fromgroups#!forum/vertx[Vert.x User Group]
+* https://discord.gg/6ry7aqPWXy[Vert.x Discord]
+
+
+for fetching
+by lat long
+http://localhost:8888/weather/fetch?lat=29.22&lng=76.45
+
+by city
+http://localhost:8888/weather/fetch?city=patiala
+
+for put
+http://localhost:8888/weather
+
+
+
+project repo flow :
+config      → configuration layer
+routes      → routing layer
+handlers    → controller layer
+service     → business layer
+repository  → data layer
+client      → external API layer
+model       → DTO / entity layer
+
+
+//  there are 4 types of loggers
+log.info("HTTP server starting...");
+log.debug("Request received for city: {}", city);
+log.warn("API response took too long");
+log.error("Database connection failed", throwable);
+
+
+//dependencies injections
+dependency injection is design pattern where an object create what its depend upon
+instead those dependencies are provided from the outside
+
+// java conceptes
+if you create the object in one class then you can use it in another class
+with the help of the references
+so this is what a / dependency injection /
+
+// dagger
+dagger is the compile time dependencies injection (automates the dependencies injections for us)
+fast , widely used for testing
+
+
+//loose coupling
+loose coupling means the components have the minimal knowledge of one another working to create the flexibility and maintainable
+and more in the depedencies injection
+class Car {
+private IEngine engine;
+public Car(IEngine engine)
+{ this.engine = engine; }
+ }
+
+
+//how dagger works:
+
+//how the whole dependency chain work heere as:
+//request goes to component.weatherhandler()
+//the dagger see weaherhadler need WeatherHandler(WeatherService_interface service)
+//then biding moudle says WeatherService_interface → WeatherService
+// dagger builds weatherservices where there is the need of the constructors = OpenWeatherClientInterface
+//WeatherRepositoryInterface and resolve them from biding
+// for weather repo there is need of mysqlpool provided by provides in weathermoudle and calls provideMySQLPool()
+// so here dager is building everything automatically
+
+singleton
+Singleton = Only ONE object instance is created and reused everywhere
+like One person → used by whole office
+     not → new person per request
+
+ without sigleton everytime new obj is created
+ like two obj 1 and 2 both are 1!=2 have diff memory
+
+with singleton one intance is created like
+WeatherService s1 = getService();
+WeatherService s2 = getService();
+so both obj are same so s1=s2
+ so weatherservices is shared everywhere
+
+real life example :
+--with sigleton
+a building has one water tank
+and all flats use the same water tank
+
+--without singleton
+each flat has its own tank  which is (waste full and messy )
+
+in dagger there is singleton per component
+Only one instance exists inside WeatherComponent lifetime.
+
+changes i am making now
+adding test cases dependencies in build
+making the interface use as
+putting them in the services file for openclient and repository
+and same for the weather handler file
+
+
+so what i did next is problem occurs
+related to the dagger
+as in dagger was able to see the constructor that i have created
+but when i refactor the interfaces then it was not able to check the constructor as interfaces do not have the constructors
+so dagger explicit instructions so that we use
+blind and provider for that
+so created the abstract class WeatherBindingsModule for handling the things
+
+--- so now starting the testing
+So:
+
+Class under test	What we mock
+WeatherService	OpenWeatherClientInterface, WeatherRepositoryInterface
+WeatherHandler	WeatherService_interface, WeatherRepositoryInterface
+WeatherRepository	MySQLPool, SqlConnection
+MainVerticle (skip for now – integration test later)
+
+
+dependencies injections :
+we need to create the object for the accessing the other class methods, variables
+this is what a tight coupling
+so to over come this situation we have dependencies injection in this we particularly have the object created in one class.
+and called the constructor in another class where we need to use with having the references like openweather openref;
+so no new object, only recieving them
+
+dagger :
+compile time dependency injection framework of java
+create obj for us
+wires dependencies automatically
+generate code at run time
+no null reflections
+dagger = object factory + dependency wiring engine
+
+we define how to create,what to create , how long should it exists
+
+core concepts for the dagger :
+
+componet -- obj graph builder
+moudle -- how to create the obj
+binding module -- interface to implementation
+provider -- method that can create obj -- @provides
+binds -- interface mapping
+scope -- object lifetime -- @singleton
+
